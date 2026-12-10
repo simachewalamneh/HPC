@@ -52,5 +52,6 @@ for n in [int(v) for v in args.n.split(",")]:
             te.append(float("nan"))
             tr.append(float("nan"))
     te, tr = np.array(te), np.array(tr)
+    collapsed = int(np.sum(tr < 0.2))   # final train accuracy near chance: training failed without NaN
     print(f"{'2016 n=' + str(n):<14}{args.K * (D + 10):>9d}  {np.nanmean(te):>14.4f} +/- {np.nanstd(te):.4f}"
-          f"  (diverged: {int(np.isnan(te).sum())})   {np.nanmean(tr):.4f}", flush=True)
+          f"  (nan: {int(np.isnan(te).sum())}, collapsed: {collapsed})   {np.nanmean(tr):.4f}", flush=True)
